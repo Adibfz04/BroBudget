@@ -1,0 +1,17 @@
+  .h1-spacing{
+    margin-left: 130px;
+  }
+
+  .inline{
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    align-items: center;
+  }
+
+  @font-face {
+    font-family: 'Cy Grotesk Wide';
+    src: url(fonts/CyGroteskWideDemi.woff) format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }

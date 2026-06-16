@@ -1,0 +1,137 @@
+*{
+  box-sizing: border-box;
+}
+
+body {
+    background-color: #1a192e;
+  }
+
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 24px; 
+  font-weight: bold;
+  color: white;
+  margin-left: 15px; 
+  text-align: center;
+}
+
+
+hr{
+  background-color: #f58235;
+  height: 50px;
+  width: 100%;
+  border-color: #f58235;
+}
+
+.hr-container{
+  display: flex;
+  align-items: center;
+}
+  
+  .button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+  }
+  
+  .user-profile-btn {
+    background-color: #506e9a; 
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 15px;
+    margin-top: 30px;
+    padding: 50px 65px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .user-profile-btn:hover {
+    background-color: #3e5b7c;
+  }
+  
+  .icon {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 15px;
+  }
+
+
+.user-complaint-btn {
+  background-color: #69438b; /* Purple tone from your image */
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  padding: 50px 50px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.user-complaint-btn:hover {
+  background-color: #573373; /* Darker purple on hover */
+}
+
+.user-complaint-btn {
+  margin-top: 30px;
+}
+
+.generate-report-btn {
+  background-color: #31356e;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  margin-top: -1000px;
+  padding: 55px 55px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 30px;
+}
+
+.generate-report-btn:hover {
+  background-color: #2b2e5e;
+}
+
+.admin-profile {
+  background-color: #c2185b;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  margin-top: -1000px;
+  padding: 55px 55px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 30px;
+}
+
+.admin-profile:hover {
+  background-color: 	#880e4f;
+}
+
+@font-face {
+  font-family: 'Archivo Black';
+  src: url(fonts/ArchivoBlack-Regular.woff) format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+button{
+  font-family: 'Archivo Black',sans-serif;
+}

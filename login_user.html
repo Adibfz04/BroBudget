@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale:1.0">
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="Image/BroBudget white.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>BroBudget - Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #1a192e; /* dark background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    /*rectangle*/
+    .login-container {
+      background-color: #f47c20;
+      border-radius: 40px;
+      padding: 50px;
+      width: 1400px;
+      text-align: center;
+    }
+
+    /*logo*/
+    .login-container img {
+      width: 300px;
+      margin-bottom: 10px;
+    }
+
+    /*input*/
+    .login-container input[type="email"],
+    .login-container input[type="password"] {
+      width: 50%;
+      padding: 20px;
+      margin: 10px 0;
+      border: 2px solid white;
+      border-radius: 4px;
+      background-color: transparent;
+      color: white;
+    }
+
+    .login-container input::placeholder {
+      color: white;
+    }
+
+    .login-container button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(to bottom, #ffffff, #cccccc);
+      color: #f58235;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-container p {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .login-container a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .login-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<i class="fas fa-arrow-left" style="color: white; font-size: 30px; cursor: pointer; margin-top: -700px;margin-right: 20px;" onclick="window.location.href = 'home.html'"></i>
+  <div class="login-container">
+    
+    <img src="Image/BroBudget white.png">
+    <form action="login.php" method="post">
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <div>
+        <button type="submit">Log in</button>
+      </div>
+    </form>
+    <p><a href="#" onclick="showForgotPassword()">Forgot Password?</a></p>
+    <p>Don’t have any account? <a href="register.html">Register now!</a></p>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+    <div style="background:#f47c20; padding:30px; border-radius:10px; width:400px; text-align:center;">
+      <h3 style="color:white;">Reset Password</h3>
+      <form id="resetForm" method="POST" action="forgot-password.php">
+        <input type="email" name="email" placeholder="Your email" required style="padding:10px; width:80%; border-radius:5px; border:none; margin-bottom:10px;"><br>
+        <input type="password" name="new_password" id="password" placeholder="New password" required style="padding:10px; width:80%; border-radius:5px; border:none; margin-bottom:10px;"><br>
+        <button type="submit" id="submitBtn" style="padding:8px 16px; background:white; border:none; border-radius:5px; color:#f47c20; font-weight:bold;">Reset</button><br><br>
+        <a href="#" onclick="closeForgot()" style="color:white;">Cancel</a>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function showForgotPassword() {
+      document.getElementById('forgotModal').style.display = 'flex';
+    }
+
+    function closeForgot() {
+      document.getElementById('forgotModal').style.display = 'none';
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("resetForm");
+      const passwordInput = document.getElementById("password");
+
+      form.addEventListener("submit", function (e) {
+        const pw = document.getElementById("password").value;
+
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+        if (!regex.test(pw)) {
+          e.preventDefault(); 
+          alert("Password must be at least 8 characters long and include:\n- An uppercase letter\n- A lowercase letter\n- A number\n- A special character.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

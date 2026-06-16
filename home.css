@@ -1,0 +1,86 @@
+body{
+  background-image: url(Image/Home\ Background.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center; 
+  background-attachment:fixed;
+}
+
+.text{
+  line-height: 2px;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  gap: 110px;
+}
+
+
+.line {
+  width: 4px;
+  height: 120px;
+  border-radius: 5px;
+  background-color: white;
+  margin-left: 450px;
+  margin-top: -100px;
+}
+
+.welcome-text{
+  color: white;
+  margin-top: 30px;
+  margin-left: 150px;
+  font-size: 45px;
+  font-family: 'Cy Grotesk Wide', sans-serif;
+}
+
+.to-text{
+  color: white;
+  margin-left: 350px;
+  font-size: 45px;
+  font-family: 'Cy Grotesk Wide', sans-serif;
+}
+
+.bro-text{
+  color: white;
+  margin-left: 510px;
+  font-size: 65px;
+  margin-top: -100px;
+  font-family: 'Cy Grotesk Wide', sans-serif;
+}
+
+.budget-text{
+  color: white;
+  margin-left: 510px;
+  font-size: 65px;
+  font-family: 'Cy Grotesk Wide', sans-serif;
+}
+
+.img-size{
+  width: 150px;
+  height: 150px;
+}
+
+button{
+  width: 150px;
+  height: 50px;
+  border-radius: 100px;
+  cursor: pointer;
+  background-color: orangered;
+  color: white;
+  font-weight: bold;
+  font-family: 'Cy Grotesk Wide',sans-serif;
+  font-size: 20px;
+  transform: background-color 0.3s ease;
+}
+
+button:hover{
+  background-color: navy;
+}
+
+@font-face {
+  font-family: 'Cy Grotesk Wide';
+  src: url(fonts/CyGroteskWideDemi.woff) format('woff');
+  font-weight: normal;
+  font-style: normal;
+}

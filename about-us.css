@@ -1,0 +1,56 @@
+.inline{
+    display: flex;
+    align-items: center;
+}
+
+h1{
+    color: orangered;
+    margin-left: 500px;
+    font-family: 'Cy Grotesk Wide',sans-serif;
+}
+
+hr{
+    height: 50px;
+    background-color: orangered;
+    border:none;
+    margin: 0;
+}
+
+.image-with-text{
+    display: flex;
+    gap: 300px;
+}
+
+button{
+    color: white;
+    border: coral;
+    background-color: #ff6600;
+    margin-left: 70px;
+    width: 150px;
+    height: 45px;
+    border-radius: 100px;
+    font-size: 21px;
+    font-family: 'Cy Grotesk Wide',sans-serif;
+    font-weight: bold;
+    margin-top: 50px;
+    cursor:pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover{
+    background-color: red;
+}
+
+@font-face {
+    font-family: 'Cy Grotesk Wide';
+    src: url(fonts/CyGroteskWideDemi.woff) format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+@font-face {
+    font-family: 'Inter';
+    src: url(fonts/Inter-Light.woff) format('woff');
+    font-weight: normal;
+    font-style: normal;
+}

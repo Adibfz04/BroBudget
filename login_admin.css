@@ -1,0 +1,104 @@
+
+    body {
+        background-color: #0c0c2d;
+        color: white;
+        font-family: Arial;
+        align-items: center;
+        text-align: center;
+        padding-top: 75px;
+    }
+
+    .signup-container {
+    background-color: #ff7b29;
+    width: 40%;
+    height: 575px;
+    margin: auto;
+    border-radius: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    color: white;
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 0 20px rgb(179, 91, 3);
+}
+
+    input {
+        padding: 10px;
+        width: 300px;
+        margin-top: 50px;
+        margin-left: 92px;
+        align-items: center;
+        color: black;
+        background-color: white;
+        border: 2px solid black;
+    }
+
+    form select{
+        padding: 10px;
+        width: 320px;
+        margin-top: -30px;
+        margin-left: 95px;
+        color: black;
+        background-color: white;
+        border: 2px solid black;
+    }
+
+    select option {
+        color: black;
+    }
+
+    button {
+        display: flex;
+        padding: 12px 24px;
+        border-radius: 100px;
+        align-items: center;
+        border-color: white;
+        background-color: #d9d9d9;
+        color: #f58235;
+        width: 103px;
+        height: 45px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 30px;
+        margin-left: 200px;
+    }
+
+    button:hover{
+        background-color: navy;
+    }
+
+    .center-container {
+        display: flex;
+        justify-content: center; /* Centers horizontally */
+        align-items: center;     /* Centers vertically if needed */
+        gap: 20px; 
+        margin-left: 90px;              /* Space between the images */
+        margin-top: -50px;        /* Optional, for spacing from top */
+    }
+
+    .logo-section img {
+        width: 170px;
+    }
+
+    .admin-section img {
+        width: 110px;
+        height: auto;
+    }
+
+    @font-face {
+        font-family: 'Cy Grotesk Wide';
+        src: url(fonts/CyGroteskWideDemi.woff) format('woff');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+    .register-link a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        }
+    
+    .register-link a:hover{
+        text-decoration: underline;
+    }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>BroBudget - Register</title>
+
+        <!--Compatible for all devices-->
+        <meta name="viewport" content="width=device-width, initial-scale:1.0">
+        <meta charset="UTF-8">
+
+        <!--Web logo-->
+        <link rel="icon" type="image/png" href="Image/BroBudget white.png">
+
+        <!--External CSS-->
+        <link rel="stylesheet" href="register-style.css">
+
+        <!--External JavaScript-->
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+
+        <div class="signup-container">
+            <div class="logo-section">
+              <img src="Image/BroBudget white.png" alt="Logo">
+            </div>
+            <div class="form-section">
+
+              <form action="register.php" id="registrationForm" method="post">
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="firstName">First name</label>
+                    <input type="text" id="firstname" name="firstname" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Last name</label>
+                    <input type="text" id="lastname" name="lastname" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="phoneNum">Phone number</label>
+                    <input type="text" id="phoneNum" name="phoneNum" required>
+                  </div>
+                </div>
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" required>
+        
+                <label for="password">Create password</label>
+                <input type="password" id="password" name="password" required>
+        
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+              </form>
+              
+            </div>
+            <div>
+                <button class="create-account-btn" form="registrationForm">Create account</button>
+                <p style="margin-left: 60px; font-size: 18px;">Already have an account? <a href="login_user.html">Log In</a></p>
+            </div>
+            
+          </div>
+        
+    </body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>BroBudget - A Budget Planner & Expenses Tracker</title>
+
+        <!--Web Logo-->
+        <link rel="icon" type="image/png" href="Image/BroBudget white.png">
+
+        <!--Compatible to all device-->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale:1.0;">
+
+        <!--Going to the next page-->
+        <meta http-equiv="refresh" content="3;about-us.html">
+
+        <!--External CSS-->
+        <link rel="stylesheet" href="style.css">
+
+        <!-- Internal CSS -->
+         <style>
+            body {
+                background-image: url('Image/BroBudget interface.png');
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center center; 
+                background-attachment:fixed;
+            }
+
+            img{
+                background-color:transparent;
+                margin-left: 15%;
+                margin-top: 100px;
+            }
+
+            h1 {
+                font-family: 'Cy Grotesk Wide', sans-serif;
+                font-size: 3rem;
+                color: white;
+                gap: 0;
+                padding: 100px;
+                opacity: 0;
+                animation: fadeIn 2s ease-in forwards;
+            }
+
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+
+            @media (min-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+                }
+            }
+         </style>
+    </head>
+    <body>
+        <div class="inline">
+            <img src="Image/BroBudget orange.png" >
+            <h1>Plan Smart.<br>
+                <span class="h1-spacing">
+                   Live Free.</h1> 
+                </span>
+        </div>
+        
+    </body>
+</html>

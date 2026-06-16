@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BroBudget | Financial</title>
+  <link rel="icon" type="image/png" href="Image/BroBudget white.png" />
+  <link rel="stylesheet" href="Academicpage.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="menu-icon"><i class="fas fa-home" onclick="window.location.href='start.html'"></i></div>
+  <div class="logo-section">
+    <img src="image/BroBudget orange.png" alt="BroBudget Logo" class="logo">
+    <img src="Image/User or Student.png" alt="User Icon" class="user-icon">
+  </div>
+  <div class="back-icon"></div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="nav-bar">
+    <a href="#" class="active">Financial</a>
+    <a href="Academicpage.php">Academic</a>
+    <a href="Food.php">Food</a>
+    <a href="Transport.php">Transport</a>
+    <a href="Tech.php">Tech</a>
+    <a href="Care.php">Personal Care</a>
+    <a href="sum.php">Summary</a>
+    <a href="suggestion.php">1st Suggestion</a>
+    <a href="suggestion2.php">2nd Suggestion</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="spending-input">
+      <h1 class="section-title">FINANCIAL</h1>
+
+      <!-- Allowance -->
+      <div class="input-group">
+        <label for="allowance-amount">Allowance</label>
+        <div class="input-row">
+          <input type="number" min="0" id="allowance-amount" placeholder="RM" class="input-field" />
+          <select id="allowance-type" class="dropdown">
+            <option>Per month</option>
+            <option>Per year</option>
+            <option>Per day</option>
+            <option>Per semester</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Scholarship -->
+      <div class="input-group">
+        <label for="scholarship-amount">Scholarship</label>
+        <div class="input-row">
+          <input type="number" min="0" id="scholarship-amount" placeholder="RM" class="input-field" />
+          <select id="scholarship-type" class="dropdown">
+            <option>Per month</option>
+            <option>Per year</option>
+            <option>Per day</option>
+            <option>Per semester</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Others -->
+      <div class="input-group">
+        <label for="other-amount">Others</label>
+        <div class="input-row">
+          <input type="number" min="0" id="other-amount" placeholder="RM" class="input-field" />
+          <select id="other-type" class="dropdown">
+            <option>Per month</option>
+            <option>Per year</option>
+            <option>Per day</option>
+            <option>Per semester</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-section">
+      <div class="summary-heading">
+        <h2>Your spending (monthly)</h2>
+      </div>
+      <div class="summary-box">
+        <table class="summary-table">
+          <tr>
+            <td>Income</td>
+            <td class="amount" id="income-display">RM 0.00</td>
+          </tr>
+          <tr>
+            <td>Spending</td>
+            <td class="amount" id="spending-display">RM 0.00</td>
+          </tr>
+          <tr>
+            <td>Balance</td>
+            <td class="amount" id="balance-display">RM 0.00</td>
+          </tr>
+        </table>
+      </div>
+      <button class="continue-btn" id="continue-btn">Continue</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function convertToMonthly(amount, type) {
+      switch (type) {
+        case "Per month": return amount;
+        case "Per year": return amount / 12;
+        case "Per day": return amount * 30;
+        case "Per semester": return amount / 6;
+        default: return 0;
+      }
+    }
+
+    function calculateSummary() {
+      const allowance = parseFloat(document.getElementById("allowance-amount").value) || 0;
+      const allowanceType = document.getElementById("allowance-type").value;
+
+      const scholarship = parseFloat(document.getElementById("scholarship-amount").value) || 0;
+      const scholarshipType = document.getElementById("scholarship-type").value;
+
+      const other = parseFloat(document.getElementById("other-amount").value) || 0;
+      const otherType = document.getElementById("other-type").value;
+
+      const monthlyAllowance = convertToMonthly(allowance, allowanceType);
+      const monthlyScholarship = convertToMonthly(scholarship, scholarshipType);
+      const monthlyOther = convertToMonthly(other, otherType);
+
+      const monthlyIncome = monthlyAllowance + monthlyScholarship + monthlyOther;
+      const totalSpending = 0;
+      const balance = monthlyIncome - totalSpending;
+
+      document.getElementById("income-display").textContent = "RM " + monthlyIncome.toFixed(2);
+      document.getElementById("spending-display").textContent = "RM " + totalSpending.toFixed(2);
+      document.getElementById("balance-display").textContent = "RM " + balance.toFixed(2);
+
+      saveFinancialToSession(monthlyIncome);
+      return monthlyIncome;
+    }
+
+    function saveFinancialToSession(income, callback = () => {}) {
+      const formData = new FormData();
+      formData.append('income', income);
+
+      fetch('save_financial_session.php', {
+        method: 'POST',
+        body: formData
+      })
+      .then(res => res.text())
+      .then(response => {
+        if (response.trim() === 'session_saved' || response.trim() === 'income_already_set') {
+          callback(true);
+        } else {
+          callback(false);
+        }
+      })
+      .catch(() => callback(false));
+    }
+
+    function checkIncomeSet(callback) {
+      fetch('check_income_session.php')
+        .then(res => res.text())
+        .then(data => callback(data.trim() === 'income_set'))
+        .catch(() => callback(false));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      calculateSummary();
+
+      const inputs = document.querySelectorAll("input, select");
+      inputs.forEach(el => {
+        el.addEventListener("input", calculateSummary);
+        el.addEventListener("change", calculateSummary);
+      });
+
+      document.getElementById('continue-btn').addEventListener('click', function () {
+        const data = calculateSummary();
+
+        checkIncomeSet(function (isSet) {
+          if (isSet) {
+            window.location.href = 'Academicpage.php';
+          } else {
+            saveFinancialToSession(data, function (success) {
+              if (success) {
+                window.location.href = 'Academicpage.php';
+              } else {
+                alert("Failed to save financial data. Please try again.");
+              }
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

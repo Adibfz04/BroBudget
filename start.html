@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>BroBudget | Start Budgeting</title>
+        <meta name="viewport" content="width=device-width, initial-scale:1.0">
+        <meta charset="UTF-8">
+        <link rel="icon" type="image/png" href="Image/BroBudget white.png">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                background-color: #1a192e; /* dark background */
+                display: flex;
+                align-items: center;
+                font-family: 'Arial', sans-serif;
+                color: white;
+            }
+
+            .rect-container {
+                background-color: #323156;
+                height: 738px;
+                width: 500px;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .rect-container img{
+                width: 150px;
+                margin-right: 350px;
+            }
+
+            .rect-container p {
+                font-size: 65px;
+                font-family: 'Cy Grotesk Wide',sans-serif;
+                font-weight: bold;
+                color: #f58235;
+                margin-top: 120px;
+            }
+
+            .img-container{
+                display: flex;
+                align-items: center;
+                gap: 190%;
+            }
+
+            .img-container i{
+                font-size: 50px;
+                cursor: pointer;
+                
+            }
+
+            .org-container {
+                background-color: #f58235;
+                height: 50px;
+                width: 20px;
+                margin-bottom: 330px;
+                margin-left: 100px;
+            }
+
+            .des-container{
+                font-family: 'Inter',sans-serif;
+            }
+
+            .des-container p {
+                font-size: 20px;
+                letter-spacing: 2.0px;
+                line-height: 1.5;
+                margin-bottom: 118px;
+                margin-left: 10px;
+            }
+
+            .des-container ul {
+                font-size: 20px;
+                letter-spacing: 2.0px;
+                line-height: 1.5;
+                margin-top: -138px;
+                margin-left: 30px;
+                padding: 20px;
+            }
+
+            .des-container button {
+                margin-left: 200px;
+                padding: 20px 30px;
+                border: none;
+                border-radius: 30px;
+                background: linear-gradient(to bottom, #ff6600, #d56215);
+                color: white;
+                font-family: 'Cy Grotesk Wide',sans-serif;
+                font-size: 20px;
+                font-weight: bold;
+                cursor: pointer;
+                transform: background 0.3s ease;
+            }
+
+            button:hover{
+                background: blueviolet;
+            }
+
+            @font-face {
+                font-family: 'Cy Grotesk Wide';
+                src: url(fonts/CyGroteskWideDemi.woff) format('woff');
+                font-weight: normal;
+                font-style: normal;
+            }
+
+            @font-face {
+                font-family: 'Inter';
+                src: url(fonts/Inter-Light.woff) format('woff');
+                font-weight: normal;
+                font-style: normal;
+            }
+        </style>
+    </head>
+    <body>
+        <div class= "rect-container">
+            <div class="img-container"> 
+                <img src="Image/BroBudget orange.png" alt="BroBudget" >
+                <i class="fa fa-user-circle" onclick="toggleProfile()"></i>
+            </div>
+            <p>BUDGET PLANNER</p> 
+        </div>
+
+        <div class = "org-container"> </div>
+
+        <div class = "des-container"> 
+            <p> 
+                Our new free online tool helps you keep track of your money. <br> Plus, suggests ways to improve your finances.
+                <br> <br> It will give you:
+                <ul>
+                    <li>a place to record all your spending so you won't forget anything</li>
+                    <li>a breakdown of your finances by category</li>
+                    <li>personalised tips to make the most of your money</li>
+                </ul>
+            </p>
+            <div> 
+                <!-- Next Page -->
+                <a href="Inputpage.html"><button>Start budgeting </button></a>
+            </div>
+        </div>
+        <script>
+            function toggleProfile() {
+                window.location.href='my-profile.php'
+            }
+        </script>
+    </body>
+</html>
